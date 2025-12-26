@@ -1,0 +1,101 @@
+:root {
+  --spacing: 64px;
+  --shadow-blur: 10px;
+  --bulb-size: 18px;
+
+  --socket-color: #294b29;
+  --socket-width: 8px;
+  --socket-height: 10px;
+  --socket-spacing: 9px;
+
+  --color-1: #c501e2;
+  --color-2: #2ef8a0;
+  --color-3: #ff0534;
+  --color-4: #f82d97;
+  --color-5: #01c4e7;
+}
+
+.light-group {
+  position: fixed;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50; /* гирлянда выше UI */
+}
+
+.light-group.row { width: 100%; left: 0; }
+.light-group.col { flex-direction: column; height: 100%; top: 0; }
+
+.light-group.row.start { top: 0; }
+.light-group.row.end { bottom: 0; }
+.light-group.col.start { left: 0; }
+.light-group.col.end { right: 0; }
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.light-group.row .container {
+  width: var(--spacing);
+  padding: var(--socket-spacing) 0;
+}
+
+.light-group.col .container {
+  height: var(--spacing);
+  padding: 0 var(--socket-spacing);
+}
+
+.container:last-child .wire { display: none; }
+
+.wire {
+  position: absolute;
+  width: var(--spacing);
+  height: var(--spacing);
+}
+
+.light-group.row.start .wire { transform: translateX(50%); bottom: 0; }
+.light-group.row.end .wire { transform: translateX(50%) scaleY(-1); top: 0; }
+
+.light-group.col.start .wire { transform: translateY(50%) rotate(-90deg); right: 0; }
+.light-group.col.end .wire { transform: translateY(50%) rotate(-90deg) scaleY(-1); left: 0; }
+
+.socket {
+  position: absolute;
+  z-index: 10;
+  border-radius: 2px;
+  background: var(--socket-color);
+}
+
+.light-group.row .socket { width: var(--socket-width); height: var(--socket-height); }
+.light-group.col .socket { width: var(--socket-height); height: var(--socket-width); }
+
+.light-group.row.end .socket { bottom: 0; }
+.light-group.row.start .socket { top: 0; }
+.light-group.col.start .socket { left: 0; }
+.light-group.col.end .socket { right: 0; }
+
+.bulb {
+  z-index: 0;
+  width: var(--bulb-size);
+  height: var(--bulb-size);
+  border-radius: 50%;
+  position: relative;
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.25));
+  animation: blink 1.8s infinite alternate-reverse;
+}
+
+/* 5 цветов циклом */
+.bulb.b1 { background: var(--color-1); box-shadow: 0 0 var(--shadow-blur) var(--color-1); }
+.bulb.b2 { background: var(--color-2); box-shadow: 0 0 var(--shadow-blur) var(--color-2); }
+.bulb.b3 { background: var(--color-3); box-shadow: 0 0 var(--shadow-blur) var(--color-3); }
+.bulb.b4 { background: var(--color-4); box-shadow: 0 0 var(--shadow-blur) var(--color-4); }
+.bulb.b5 { background: var(--color-5); box-shadow: 0 0 var(--shadow-blur) var(--color-5); }
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}

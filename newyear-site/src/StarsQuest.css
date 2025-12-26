@@ -1,0 +1,51 @@
+.stars-layer{
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.star{
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 0 12px rgba(255,255,255,0.55);
+  animation: starBlink 2.3s ease-in-out infinite;
+  opacity: 0.75;
+}
+
+/* на дневной теме делаем темнее, иначе теряется */
+.theme-day .star{
+  color: rgba(25,35,60,0.70);
+  text-shadow: 0 0 10px rgba(255,255,255,0.35);
+  opacity: 0.55;
+}
+
+/* ночью — ярче */
+.theme-night .star{
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 0 18px rgba(255,255,255,0.75);
+  opacity: 0.85;
+}
+
+.star:hover{
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.star.found{
+  opacity: 0.12;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+@keyframes starBlink{
+  0% { opacity: 0.22; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 0.98; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0.22; transform: translate(-50%, -50%) scale(0.95); }
+}

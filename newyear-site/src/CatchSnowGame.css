@@ -1,0 +1,103 @@
+.game-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-card{
+  width: min(520px, calc(100vw - 32px));
+  border-radius: 18px;
+  padding: 18px 16px 14px;
+  box-shadow: 0 18px 55px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+/* чтобы текст был виден на светлом */
+.game-card.day{
+  background: rgba(255,255,255,0.96);
+  color: #111;
+}
+.game-card.night{
+  background: rgba(20,28,48,0.92);
+  color: #fff;
+}
+
+.game-card h3{
+  margin: 0 0 10px 0;
+}
+
+.game-stats{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  opacity: 0.95;
+}
+
+.game-field{
+  position: relative;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px dashed rgba(0,0,0,0.10);
+  background: linear-gradient(180deg, rgba(135,206,235,0.25), rgba(11,61,145,0.18));
+}
+.game-card.night .game-field{
+  border-color: rgba(255,255,255,0.12);
+  background: linear-gradient(180deg, rgba(135,206,235,0.14), rgba(5,22,59,0.50));
+}
+
+.snow-target{
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  cursor: pointer;
+  font-size: 34px;
+  background: transparent;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+  animation: bob 0.8s ease-in-out infinite alternate;
+}
+
+.snow-target.disabled{
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+@keyframes bob{
+  from { transform: translate(-50%, -50%) scale(0.95); }
+  to { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+.game-result{
+  margin-top: 10px;
+  font-weight: 900;
+  opacity: 0.9;
+}
+
+.game-actions{
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn{
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.90);
+  font-weight: 900;
+}
+.game-card.day .btn{ background: #e9e9e9; }
+.game-card.night .btn{ background: rgba(255,255,255,0.12); color: #fff; }
+
+.btn.primary{
+  background: linear-gradient(180deg,#ffd966,#ffb347) !important;
+  color: #111 !important;
+}
